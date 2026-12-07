@@ -1,6 +1,15 @@
-# RTOS 00
+# RTOS 10
 
-[Docs here](https://github.com/uofu-embed/rtos/tree/main/labs/06.scheduling)
+[Docs here](https://github.com/uofu-embed/rtos/tree/main/labs/10.power)
+
+# Pico pinout
+
+Vbus pin will be connected to power supply at 3.3 volts.
+GND is also connected to power supply ground.
+
+# Power modes
+
+FreeRTOS has low power support documentation [here](https://blog.freertos.org/Documentation/02-Kernel/02-Kernel-features/07-Lower-power-support)
 
 # Template instructions
 

@@ -1,6 +1,8 @@
 # This is the main binary. List your C files here.
 add_executable(hello_freertos hello_freertos.c)
 add_executable(clock_info clock_info.c)
+add_executable(blink_sleep_ms blink_sleep_ms.c)
+add_executable(blink_sleep_thread_ms blink_sleep_thread_ms.c)
 
 pico_set_program_name(hello_freertos "test")
 pico_set_program_version(hello_freertos "0.1")
@@ -17,7 +19,16 @@ target_link_libraries(
 
 target_link_libraries(
   clock_info PRIVATE pico_stdlib pico_multicore pico_async_context_freertos
+                     FreeRTOS-Kernel-Heap4)
+
+target_link_libraries(
+  blink_sleep_ms PRIVATE pico_stdlib pico_multicore pico_async_context_freertos
                          FreeRTOS-Kernel-Heap4)
+
+target_link_libraries(
+  blink_sleep_thread_ms
+  PRIVATE pico_stdlib pico_multicore pico_async_context_freertos
+          FreeRTOS-Kernel-Heap4)
 
 # The CYW43 is the Wifi/Bluetooth module. If the board is set to pico_w, this
 # variable will be set and the wireless libraries added.
@@ -25,6 +36,8 @@ if(PICO_CYW43_SUPPORTED)
   # For led support on pico_w
   target_link_libraries(hello_freertos PRIVATE pico_cyw43_arch_none)
   target_link_libraries(clock_info PRIVATE pico_cyw43_arch_none)
+  target_link_libraries(blink_sleep_ms PRIVATE pico_cyw43_arch_none)
+  target_link_libraries(blink_sleep_thread_ms PRIVATE pico_cyw43_arch_none)
 endif()
 
 # Another pico macro which generates the uf2 file in addition to the elf

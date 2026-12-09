@@ -7,6 +7,16 @@
 Vbus pin will be connected to power supply at 3.3 volts.
 GND is also connected to power supply ground.
 
+# Current
+
+- sleep_ms: 54mA
+- Blink_sleep_thread_ms: 57mA
+- busy_loop: 31mA
+- dormant: 45mA
+- interrupt @ 1KHz: 50mA
+- interrupt @ 1MHz: 60mA
+- sleep_alarm: 60mA -> 50mA -> 30mA
+
 # Power modes
 
 ## Power experiments
